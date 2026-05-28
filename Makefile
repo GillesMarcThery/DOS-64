@@ -2,14 +2,14 @@ ASM=nasm
 CC=gcc
 LD=ld
 
-CFLAGS=-ffreestanding -m32 -O2 -Wall -Wextra -fno-pic -fno-stack-protector -no-pie
-LDFLAGS=-m elf_i386 -T linker.ld
+CFLAGS=-ffreestanding -m64 -O2 -Wall -Wextra -fno-pic -fno-stack-protector -mno-red-zone -no-pie
+LDFLAGS=-m elf_x86_64 -nostdlib -T linker.ld
 
 all: iso
 
 build/start.o: boot/start.asm
 	mkdir -p build
-	$(ASM) -f elf32 boot/start.asm -o build/start.o
+	$(ASM) -f elf64 boot/start.asm -o build/start.o
 
 build/kernel.o: kernel/kernel.c
 	mkdir -p build
